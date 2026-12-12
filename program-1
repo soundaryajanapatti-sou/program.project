@@ -1,0 +1,77 @@
+Experiment: Implementation of Security Scanning Using Trivy and GitHub Actions
+Aim
+To create a simple web application and perform automated security scanning and security report generation using Trivy and GitHub Actions.
+Procedure
+Step 1: Create a GitHub repository
+1.	Open https://github.com and log in to your account.
+2.	Click the + icon and select New repository.
+3.	Enter the repository name as trivy-demo.
+4.	Select repository visibility as Public.
+5.	Enable Add a README file.
+6.	Click Create repository.
+
+Step 2: Create the HTML file
+Click Add file → Create new file.
+Enter the filename index.html and type the following program:
+<html>
+<body>
+<h1>Hello DevOps!</h1>
+<p>Trivy Security Testing</p>
+</body></html>
+Click Commit changes to save the file. Step 3: Create the GitHub Actions workflow
+Click Add file → Create new file.
+Enter the filename:
+.github/workflows/trivy.yml
+
+program:
+Type the following YAML program:
+name: Trivy Security Scan
+on: [push, pull_request] jobs:
+checkout: runs-on: ubuntu-latest steps:
+-	uses: actions/checkout@v4
+scan:
+needs: checkout runs-on: ubuntu-latest steps:
+-	uses: actions/checkout@v4
+-	name: Trivy Scan uses: aquasecurity/trivy-action@v0.36.0 with: scan-type: fs scan-ref: . format: json output: trivy-report.json exit-code: '0'
+-	uses: actions/upload-artifact@v4 with:
+name: trivy-report path: trivy-report.json
+report: needs: scan runs-on: ubuntu-latest steps:
+-	uses: actions/download-artifact@v4 with: name: trivy-report
+-	name: Display Report run: cat trivy-report.json
+-	uses: actions/upload-artifact@v4 with:
+name: Security-Report path: trivy-report.json Click Commit changes to save the workflow.
+
+
+Step 4: Verify the repository structure The repository should contain the following files: trivy-demo/
+│
+├── README.md ├── index.html
+│
+└── .github/
+└── workflows/
+└── trivy.yml
+
+Step 5: Execute the GitHub Actions workflow
+1.	Open the Actions tab in the repository.
+2.	Select Trivy Security Scan.
+3.	Click the latest workflow execution.
+4.	Select the scan job.
+5.	Observe the Trivy scanning and report generation steps.
+
+
+Step 6: Verify the output
+The expected workflow execution status is:
+Trivy Security Scan
+Success
+Set up job
+Run actions/checkout@v4
+Trivy Scan
+Upload Report
+Post Run actions/checkout@v4 Complete job
+
+Step 7: Download the security report
+1.	Open the workflow execution Summary page.
+2.	Scroll down to the Artifacts section.
+3.	Click Security-Report to download the report.
+4.	Extract the downloaded ZIP file.
+5.	Open trivy-report.json to examine the security scanning results.
+Artifacts Security-Report trivy-report.json
