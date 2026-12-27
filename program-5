@@ -1,0 +1,80 @@
+Program 5: Build a Docker Image and Deploy a Web Application Using Docker Desktop
+Aim
+To create a simple web application, build a Docker image and deploy the application into a Docker container using Docker Desktop.
+Procedure
+
+Step 1: Start Docker Desktop
+Open Docker Desktop and ensure that the Docker Engine is running.
+
+Step 2: Create a project folder
+Create a folder named docker-demo.
+
+Step 3: Create the HTML file
+Create a file named index.html inside the project folder.
+
+<html>
+<body>
+    <h1>Hello From DSCE</h1>
+    <p>Welcome to Docker Deployment</p>
+</body>
+</html>
+
+
+Step 4: Create Dockerfile
+Create a file named Dockerfile without any extension.
+
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+The project structure should be:
+docker-demo/
+├── index.html
+└── Dockerfile
+
+Step 5: Open Command Prompt
+Open the project folder in File Explorer, type cmd in the address bar and press Enter.
+
+Verify Docker installation:
+docker --version
+
+Step 6: Build the Docker image
+Execute the following command:
+docker build -t dsce-app .
+
+Step 7: Verify the Docker image
+docker images
+Alternatively, open Docker Desktop → Images and verify the created image.
+Expected output:
+Images
+dsce-app
+Tag: latest
+Available
+
+Step 8: Deploy the Docker container
+Execute the following command:
+docker run -d -p 8080:80 --name dsce-container dsce-app
+
+Step 9: Verify the running container
+docker ps
+Alternatively, open Docker Desktop → Containers and verify the running container.
+Expected output:
+Containers
+dsce-container
+Image: dsce-app
+Running
+Port(s)
+8080:80
+
+
+Step 10: View the web application
+Open the web browser and enter:
+http://localhost:8080
+Expected Output
+http://localhost:8080
+Hello From DSCE
+Welcome to Docker Deployment
+
+Step 11: Stop and remove the container
+docker stop dsce-container
+docker rm dsce-container
