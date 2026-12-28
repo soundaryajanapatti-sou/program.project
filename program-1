@@ -1,0 +1,107 @@
+Program 1
+
+Aim
+
+To study and perform basic GIT operations creating a repository, cloning, committing, fetching, pulling, and branching to manage code collaboratively in a distributed version control system.
+
+Objectives
+
+- Understand the purpose of Git as a distributed version control system.
+- Learn to create and configure a Git repository (local & remote).
+- Perform commit, push, fetch, and pull operations.
+- Create and manage branches for version control.
+- Merge branch changes back into the main branch.
+
+Procedure / Steps
+
+Step 1: Configure Git
+
+Open Git Bash or Terminal and configure your username and email (only once per system):
+
+git config --global user.name "Your Name"
+git config --global user.email "youremail@example.com"
+
+Verify configuration:
+
+git config --list
+
+Step 2: Create a Local Repository
+
+Create a new folder and initialize Git:
+
+mkdir git-operations-demo
+cd git-operations-demo
+git init
+
+Step 3: Create a File and Commit
+
+Create a sample file:
+
+echo "Hello Git World!" > hello.txt
+git add hello.txt
+git commit -m "Initial commit: Added hello.txt"
+
+Step 4: Create a Remote Repository on GitHub
+
+1. Go to https://github.com/new
+2. Repository name: git-operations-demo
+3. Choose Public → click Create Repository
+4. Copy the HTTPS URL (e.g., https://github.com/username/git-operations-demo.git)
+
+Connect remote to local:
+
+git remote add origin https://github.com/<your-username>/git-operations-demo.git
+
+Push initial commit:
+
+git push -u origin master
+
+Step 5: Perform Fetch Operation
+
+Make some changes to the file directly on GitHub (edit online, commit).
+
+Then, from your local machine:
+
+git fetch origin
+
+Explanation: Downloads updates from remote repository without merging them into your current branch.
+
+View differences:
+
+git log origin/master
+
+Step 6: Perform Pull Operation
+
+To bring changes from remote into your local branch:
+
+git pull origin master
+
+Explanation: Combines fetch and merge operations — now local and remote branches are synchronized.
+
+Check file:
+
+cat hello.txt
+
+Step 7: Branching Operation
+
+Create and switch to a new branch:
+
+git checkout -b feature-update
+
+Edit the file:
+
+echo "This line is from feature branch." >> hello.txt
+git add hello.txt
+git commit -m "Updated hello.txt in feature branch"
+
+Switch back to master branch:
+
+git checkout master
+
+Merge the feature branch:
+
+git merge feature-update
+
+Push merged changes to remote:
+
+git push origin master
