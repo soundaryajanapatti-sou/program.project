@@ -1,0 +1,14 @@
+# 23. Switch to feature branch
+git checkout feature-update
+
+# 24. Append new content
+echo "Feature updating" >> hello.txt
+
+# 25. Stage changes
+git add hello.txt
+
+# 26. Commit changes
+git commit -m "Feature branch updated"
+
+# 27. Push feature branch to GitHub
+git push origin feature-update
