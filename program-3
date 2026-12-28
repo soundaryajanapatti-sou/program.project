@@ -1,0 +1,145 @@
+https://chatgpt.com/g/g-p-6b2ead1e43ac8191ae47860668e6a0cc-devops-lab-exam/project
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------https://chatgpt.com/share/6b2f19fd-be9c-83e8-bd28-0a3288d1bda9?ogimg=plain
+
+Experiment: Build & Test Applications with Continuous Integration: To Install and Configure Github Actions to test, and deploy Java or Web Applications
+Aim
+To study and implement automated website deployment using GitHub Actions and GitHub Pages by creating a repository, configuring a workflow, and deploying static website content automatically whenever changes are pushed to the GitHub repository.
+Objectives
+Understand the purpose of GitHub Actions in automating software workflows.
+Learn to create and configure a GitHub repository.
+Understand the components of a GitHub Actions workflow, including events, jobs, runners, and steps.
+Create a YAML workflow file to automate website deployment.
+Configure GitHub Pages for hosting a static website.
+Automatically deploy website updates whenever changes are pushed to the main branch.
+Verify the successful execution of the workflow and access the deployed website.
+Procedure / Steps
+Step 1: Create a GitHub Repository
+Open https://github.com.
+Sign in to your GitHub account.
+Create a new repository or open the existing repository named project.
+Ensure that the repository contains the static website files, such as index.html, CSS files, and JavaScript files, if required.
+Use the main branch to store the website source code.
+Repository URL:
+https://github.com/aniluvce/project
+Step 2: Create the Website
+
+
+Create an HTML file named index.html in the repository.
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My GitHub Pages Website</title>
+</head>
+<body>
+    <h1>Hello, GitHub Actions!</h1>
+    <p>This website is deployed automatically using GitHub Actions.</p>
+</body>
+</html>
+
+Save the file and commit it to the repository.
+Step 3: Enable GitHub Pages
+Open the GitHub repository.
+Navigate to Settings.
+Select Pages from the sidebar.
+Configure GitHub Pages as required for the repository.
+Save the settings.
+GitHub Pages provides hosting for static websites using files stored in a GitHub repository.
+Step 4: Create the GitHub Actions Workflow
+Open the repository.
+Create the directory 
+
+.github/workflows/deploy.yml
+
+Add the following workflow configuration:
+
+
+
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+
+
+Step 5: Understand the Workflow Components
+Workflow: Defines the complete automated deployment process.
+Event: The push event triggers the workflow when changes are pushed to the main branch.
+Manual Trigger: workflow_dispatch allows the workflow to be started manually.
+Permissions: Grants the workflow the permissions required to read repository contents and deploy to GitHub Pages.
+Job: The deploy job contains the steps needed to publish the website.
+Runner: ubuntu-latest specifies the GitHub-hosted Ubuntu environment in which the job runs.
+Checkout Action: actions/checkout@v4 retrieves the repository files.
+Setup Pages Action: actions/configure-pages@v5 prepares the GitHub Pages deployment.
+Upload Artifact Action: actions/upload-pages-artifact@v3 packages the website files for deployment.
+Deploy Action: actions/deploy-pages@v4 publishes the uploaded website files to GitHub Pages.
+Step 6: Commit and Push the Workflow
+If the workflow file is created locally, execute the following commands:
+git add .
+git commit -m "Add GitHub Actions deployment workflow"
+git push origin main
+If the workflow file is created directly on GitHub, commit the changes to the main branch.
+The push event automatically triggers the deployment workflow.
+Step 7: Execute and Monitor the Workflow
+Open the GitHub repository.
+Navigate to the Actions tab.
+Select the workflow named Deploy static content to Pages.
+Open the latest workflow run.
+Monitor the execution of the individual steps.
+Verify that all steps complete successfully.
+A successful workflow run indicates that the website deployment process has completed without reported errors.
+Step 8: Access the Deployed Website
+After successful deployment:
+Open the repository's Settings → Pages section.
+Locate the published website URL.
+Open the URL in a web browser.
+Verify that the HTML page is displayed correctly.
+The website URL generally follows this format:
+https://aniluvce.github.io/project/
+Step 9: Test Automatic Deployment
+Modify the content of index.html.
+Commit the changes and push them to the main branch.
+Open the Actions tab.
+Verify that a new workflow run is triggered automatically.
+Wait for the deployment to complete.
+Refresh the deployed website and verify the updated content.
+This demonstrates continuous deployment using GitHub Actions and GitHub Pages.
+Result
+Successfully studied and implemented automated deployment of a static website using GitHub Actions and GitHub Pages. The workflow was configured to trigger on pushes to the main branch, upload the website files, and deploy them automatically. The deployed website was accessed and verified using its GitHub Pages URL.
+
