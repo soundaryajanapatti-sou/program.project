@@ -1,0 +1,170 @@
+Program 2
+
+Aim
+
+To create a Spring Boot web application using Maven, build it, and run it locally to verify the "Hello World" endpoint.
+
+Objectives
+
+- Understand the Maven project directory structure.
+- Configure a Spring Boot project using pom.xml.
+- Build and run a Java web application using the Maven lifecycle.
+- Access a REST endpoint and verify its output.
+
+Step 1 – Create a Maven Project
+
+Run the following command in the terminal:
+
+mvn archetype:generate \
+-DgroupId=com.example \
+-DartifactId=helloworld \
+-DarchetypeArtifactId=maven-archetype-quickstart \
+-DinteractiveMode=false
+
+Run the following command:
+
+tree
+
+Output Structure
+
+helloworld
+├── pom.xml
+└── src
+    ├── main
+    │   └── java
+    │       └── com
+    │           └── example
+    │               └── App.java
+    └── test
+        └── java
+            └── com
+                └── example
+                    └── AppTest.java
+
+Step 2 – Update pom.xml for Spring Boot
+
+Navigate to your project:
+
+cd helloworld
+
+Open pom.xml and replace its contents with:
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<modelVersion>4.0.0</modelVersion>
+<groupId>com.example</groupId>
+<artifactId>helloworld</artifactId>
+<packaging>jar</packaging>
+<version>1.0-SNAPSHOT</version>
+<name>helloworld</name>
+<url>http://maven.apache.org</url>
+<parent>
+<groupId>org.springframework.boot</groupId>
+<artifactId>spring-boot-starter-parent</artifactId>
+<version>3.0.0</version>
+<relativePath/>
+</parent>
+<dependencies>
+<dependency>
+<groupId>junit</groupId>
+<artifactId>junit</artifactId>
+<version>3.8.1</version>
+<scope>test</scope>
+</dependency>
+<dependency>
+<groupId>org.springframework.boot</groupId>
+<artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+<dependency>
+<groupId>org.springframework.boot</groupId>
+<artifactId>spring-boot-starter-test</artifactId>
+<scope>test</scope>
+</dependency>
+</dependencies>
+<build>
+<plugins>
+<plugin>
+<groupId>org.springframework.boot</groupId>
+<artifactId>spring-boot-maven-plugin</artifactId>
+</plugin>
+</plugins>
+</build>
+</project>
+
+Step 3 – Create Spring Boot Application File
+
+Navigate to the source folder:
+
+cd src/main/java/com/example
+
+Create the file:
+
+nano HelloworldApplication.java
+
+Add the following code:
+
+package com.example.helloworld;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@SpringBootApplication
+public class HelloworldApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(HelloworldApplication.class, args);
+    }
+
+    @RestController
+    class HelloWorldController {
+        @GetMapping("/hello")
+        public String hello() {
+            return "Hello World!";
+        }
+    }
+}
+
+Step 4 – Build and Run the Application
+
+Return to the project root (where pom.xml resides):
+
+cd ../../../../..
+
+Build the project:
+
+mvn clean install
+
+If successful, you'll see:
+
+BUILD SUCCESS
+
+Run the Spring Boot App
+
+Execute:
+
+mvn spring-boot:run
+
+Expected output:
+
+Tomcat started on port 8080
+Started HelloworldApplication in X.XXX seconds
+
+Step 5 – Verify in Browser
+
+Open your web browser and go to:
+
+http://localhost:8080/hello
+
+If running locally:
+
+http://localhost:8080/hello
+
+You should see:
+
+Hello World!
+
+Result
+
+Successfully created and executed a Spring Boot Hello World web application using Maven, verified via the /hello REST endpoint.
